@@ -21,10 +21,14 @@ import (
 )
 
 type Cluster = tptkind.Cluster
+type LocalRegistry = tptkind.LocalRegistry
+
+const DefaultRegistryImage = tptkind.DefaultRegistryImage
 
 var (
-	NewCluster  = tptkind.NewCluster
-	NewProvider = tptkind.NewProvider
-	WithImage   = tptkind.WithImage
-	WithPath    = tptkind.WithPath
+	NewCluster       = tptkind.NewCluster
+	NewProvider      = tptkind.NewProvider
+	NewLocalRegistry = tptkind.NewLocalRegistry
+	WithImage        = tptkind.WithImage
+	WithPath         = tptkind.WithPath
 )
