@@ -2,8 +2,6 @@
 
 Praxis-maintained fork of [kubernetes-sigs/e2e-framework](https://github.com/kubernetes-sigs/e2e-framework).
 Use the `github.com/praxis-proxy/e2e-framework` module and imports directly.
-See [Praxis packages and migration](praxis/README.md) for Helm SDK support,
-helpers, gateway clients, and test fixtures.
 
 [![godoc](https://pkg.go.dev/badge/github.com/praxis-proxy/e2e-framework)](https://pkg.go.dev/github.com/praxis-proxy/e2e-framework)
 
