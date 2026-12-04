@@ -47,6 +47,8 @@ This section of the Document contains a series of examples that details how to l
 7. [Parallel Test Run](../examples/parallel_features/)
 8. [Test Tables](../examples/table/)
 9. [Resource Watch](../examples/watch_resources/)
+10. [Parallel Environment Setup](parallel-setup.md)
+11. [Native Setup, Manifests, and HTTPS](../examples/native_setup/)
 
 ## Multi Cluster Tests
 
@@ -57,4 +59,5 @@ This section of the Document contains a series of examples that details how to l
 
 1. [Helm](../examples/third_party_integration/helm/)
 2. [Sonobuoy](../examples/sonobuoy/)
+3. [Kind Local Registry](../third_party/kind/registry.md)
 

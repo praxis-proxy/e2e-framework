@@ -587,3 +587,17 @@ func main() {
     }
 }
 ```
+
+## Applying decoded manifests
+
+See [server-side apply](server-side-apply.md) for creating and reconciling
+resources using the existing decoders with `decoder.ApplyHandler`.
+
+For Kustomize bases and overlays, render with
+[`kustomize.Build`](../third_party/kustomize/README.md) and pass the result to
+`decoder.DecodeEach` with the desired handler.
+
+## Port-forwarding
+
+See [port-forwarding](port-forwarding.md) for reaching Pods and Services through
+the API server with context cancellation and explicit connection cleanup.

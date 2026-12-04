@@ -2,6 +2,8 @@
 
 Praxis-maintained fork of [kubernetes-sigs/e2e-framework](https://github.com/kubernetes-sigs/e2e-framework).
 Use the `github.com/praxis-proxy/e2e-framework` module and imports directly.
+See [fork additions and migration](docs/fork.md) for the generic packages and
+[the native setup example](examples/native_setup) for a complete workflow.
 
 [![godoc](https://pkg.go.dev/badge/github.com/praxis-proxy/e2e-framework)](https://pkg.go.dev/github.com/praxis-proxy/e2e-framework)
 
