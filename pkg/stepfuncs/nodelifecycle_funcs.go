@@ -20,11 +20,11 @@ import (
 	"context"
 	"testing"
 
-	"sigs.k8s.io/e2e-framework/pkg/utils"
+	"github.com/praxis-proxy/e2e-framework/pkg/utils"
 
-	"sigs.k8s.io/e2e-framework/pkg/envconf"
-	"sigs.k8s.io/e2e-framework/pkg/types"
-	"sigs.k8s.io/e2e-framework/support"
+	"github.com/praxis-proxy/e2e-framework/pkg/envconf"
+	"github.com/praxis-proxy/e2e-framework/pkg/types"
+	"github.com/praxis-proxy/e2e-framework/support"
 )
 
 // PerformNodeOperation returns a step function that performs a node operation on a cluster.

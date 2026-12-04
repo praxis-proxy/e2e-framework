@@ -19,8 +19,8 @@ package envfuncs
 import (
 	"context"
 
-	"sigs.k8s.io/e2e-framework/pkg/env"
-	"sigs.k8s.io/e2e-framework/support/kind"
+	"github.com/praxis-proxy/e2e-framework/pkg/env"
+	"github.com/praxis-proxy/e2e-framework/support/kind"
 )
 
 // Deprecated: This handler has been deprecated in favor of GetClusterFromContext

@@ -28,10 +28,10 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/labels"
 
-	"sigs.k8s.io/e2e-framework/klient/k8s"
-	"sigs.k8s.io/e2e-framework/klient/k8s/resources"
-	"sigs.k8s.io/e2e-framework/klient/wait"
-	"sigs.k8s.io/e2e-framework/klient/wait/conditions"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s/resources"
+	"github.com/praxis-proxy/e2e-framework/klient/wait"
+	"github.com/praxis-proxy/e2e-framework/klient/wait/conditions"
 )
 
 func TestPodRunning(t *testing.T) {

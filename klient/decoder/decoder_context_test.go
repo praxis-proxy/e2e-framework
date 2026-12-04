@@ -25,8 +25,8 @@ import (
 	"testing"
 	"time"
 
-	"sigs.k8s.io/e2e-framework/klient/decoder"
-	"sigs.k8s.io/e2e-framework/klient/k8s"
+	"github.com/praxis-proxy/e2e-framework/klient/decoder"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s"
 )
 
 func TestDecodeURLCancellation(t *testing.T) {

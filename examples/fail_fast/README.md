@@ -38,7 +38,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"sigs.k8s.io/e2e-framework/pkg/env"
+	"github.com/praxis-proxy/e2e-framework/pkg/env"
 )
 
 var testenv env.Environment
@@ -59,8 +59,8 @@ import (
 	"context"
 	"testing"
 
-	"sigs.k8s.io/e2e-framework/pkg/envconf"
-	"sigs.k8s.io/e2e-framework/pkg/features"
+	"github.com/praxis-proxy/e2e-framework/pkg/envconf"
+	"github.com/praxis-proxy/e2e-framework/pkg/features"
 )
 
 func TestExample(t *testing.T) {

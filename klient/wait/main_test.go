@@ -29,11 +29,11 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	"sigs.k8s.io/e2e-framework/klient/k8s/resources"
-	"sigs.k8s.io/e2e-framework/pkg/env"
-	"sigs.k8s.io/e2e-framework/pkg/envconf"
-	"sigs.k8s.io/e2e-framework/pkg/envfuncs"
-	"sigs.k8s.io/e2e-framework/support/kind"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s/resources"
+	"github.com/praxis-proxy/e2e-framework/pkg/env"
+	"github.com/praxis-proxy/e2e-framework/pkg/envconf"
+	"github.com/praxis-proxy/e2e-framework/pkg/envfuncs"
+	"github.com/praxis-proxy/e2e-framework/support/kind"
 
 	"k8s.io/client-go/rest"
 )

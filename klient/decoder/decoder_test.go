@@ -30,9 +30,9 @@ import (
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-	"sigs.k8s.io/e2e-framework/klient/decoder"
-	"sigs.k8s.io/e2e-framework/klient/k8s"
-	"sigs.k8s.io/e2e-framework/klient/k8s/resources"
+	"github.com/praxis-proxy/e2e-framework/klient/decoder"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s/resources"
 )
 
 const (

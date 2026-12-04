@@ -24,11 +24,11 @@ import (
 	"os"
 	"testing"
 
-	"sigs.k8s.io/e2e-framework/klient/conf"
-	"sigs.k8s.io/e2e-framework/pkg/env"
-	"sigs.k8s.io/e2e-framework/pkg/envconf"
-	"sigs.k8s.io/e2e-framework/pkg/envfuncs"
-	"sigs.k8s.io/e2e-framework/support/kind"
+	"github.com/praxis-proxy/e2e-framework/klient/conf"
+	"github.com/praxis-proxy/e2e-framework/pkg/env"
+	"github.com/praxis-proxy/e2e-framework/pkg/envconf"
+	"github.com/praxis-proxy/e2e-framework/pkg/envfuncs"
+	"github.com/praxis-proxy/e2e-framework/support/kind"
 )
 
 var testenv env.Environment

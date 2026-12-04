@@ -21,7 +21,7 @@ import (
 	"reflect"
 	"testing"
 
-	"sigs.k8s.io/e2e-framework/pkg/featuregate"
+	"github.com/praxis-proxy/e2e-framework/pkg/featuregate"
 )
 
 func TestParseFlags(t *testing.T) {

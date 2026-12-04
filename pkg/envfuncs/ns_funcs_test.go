@@ -25,12 +25,12 @@ import (
 	"k8s.io/apimachinery/pkg/api/errors"
 	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	"sigs.k8s.io/e2e-framework/klient/k8s/resources"
-	"sigs.k8s.io/e2e-framework/klient/wait"
-	"sigs.k8s.io/e2e-framework/klient/wait/conditions"
-	"sigs.k8s.io/e2e-framework/pkg/envconf"
-	"sigs.k8s.io/e2e-framework/pkg/envfuncs"
-	"sigs.k8s.io/e2e-framework/pkg/features"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s/resources"
+	"github.com/praxis-proxy/e2e-framework/klient/wait"
+	"github.com/praxis-proxy/e2e-framework/klient/wait/conditions"
+	"github.com/praxis-proxy/e2e-framework/pkg/envconf"
+	"github.com/praxis-proxy/e2e-framework/pkg/envfuncs"
+	"github.com/praxis-proxy/e2e-framework/pkg/features"
 )
 
 func TestCreateNamespace(t *testing.T) {

@@ -15,7 +15,7 @@ For example:
     --- PASS: TestWithCustomFlag/feature (0.00s)
         --- PASS: TestWithCustomFlag/feature/custom_flag (0.00s)
 PASS
-ok   sigs.k8s.io/e2e-framework/examples/custom_flags 0.491s
+ok   github.com/praxis-proxy/e2e-framework/examples/custom_flags 0.491s
 ```
 
 or by compiling the test code

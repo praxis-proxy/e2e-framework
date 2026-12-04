@@ -23,8 +23,8 @@ import (
 
 	log "k8s.io/klog/v2"
 
-	"sigs.k8s.io/e2e-framework/pkg/envconf"
-	"sigs.k8s.io/e2e-framework/pkg/types"
+	"github.com/praxis-proxy/e2e-framework/pkg/envconf"
+	"github.com/praxis-proxy/e2e-framework/pkg/types"
 )
 
 var envForTesting types.Environment

@@ -33,10 +33,10 @@ With the output generated as following.
 ```bash
 goos: <YOUR_OS>
 goarch: <YOUR_ARCH>
-pkg: sigs.k8s.io/e2e-framework/examples/benchmark_tests
+pkg: github.com/praxis-proxy/e2e-framework/examples/benchmark_tests
 cpu: <YOUR_CPU_TYPE>
 BenchmarkListPods
 BenchmarkListPods-12    	     100	 180148936 ns/op
 PASS
-ok  	sigs.k8s.io/e2e-framework/examples/benchmark_tests	47.880s
+ok  	github.com/praxis-proxy/e2e-framework/examples/benchmark_tests	47.880s
 ```

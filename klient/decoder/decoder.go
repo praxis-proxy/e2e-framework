@@ -38,8 +38,8 @@ import (
 	klog "k8s.io/klog/v2"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 	"sigs.k8s.io/controller-runtime/pkg/log"
-	"sigs.k8s.io/e2e-framework/klient/k8s"
-	"sigs.k8s.io/e2e-framework/klient/k8s/resources"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s/resources"
 )
 
 // Options are a set of configurations used to instruct the decoding process and otherwise

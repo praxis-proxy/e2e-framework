@@ -17,7 +17,7 @@ limitations under the License.
 package kind
 
 import (
-	tptkind "sigs.k8s.io/e2e-framework/third_party/kind"
+	tptkind "github.com/praxis-proxy/e2e-framework/third_party/kind"
 )
 
 type Cluster = tptkind.Cluster

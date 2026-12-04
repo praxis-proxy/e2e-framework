@@ -1,4 +1,4 @@
-module sigs.k8s.io/e2e-framework/third_party/kubetest2
+module github.com/praxis-proxy/e2e-framework/third_party/kubetest2
 
 go 1.19
 

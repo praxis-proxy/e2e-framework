@@ -24,8 +24,8 @@ import (
 
 	log "k8s.io/klog/v2"
 
-	"sigs.k8s.io/e2e-framework/klient"
-	"sigs.k8s.io/e2e-framework/pkg/flags"
+	"github.com/praxis-proxy/e2e-framework/klient"
+	"github.com/praxis-proxy/e2e-framework/pkg/flags"
 )
 
 // Config represents the environment configuration

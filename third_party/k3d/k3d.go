@@ -29,10 +29,10 @@ import (
 
 	"k8s.io/client-go/rest"
 
-	"sigs.k8s.io/e2e-framework/klient"
-	"sigs.k8s.io/e2e-framework/klient/conf"
-	"sigs.k8s.io/e2e-framework/pkg/utils"
-	"sigs.k8s.io/e2e-framework/support"
+	"github.com/praxis-proxy/e2e-framework/klient"
+	"github.com/praxis-proxy/e2e-framework/klient/conf"
+	"github.com/praxis-proxy/e2e-framework/pkg/utils"
+	"github.com/praxis-proxy/e2e-framework/support"
 
 	log "k8s.io/klog/v2"
 )

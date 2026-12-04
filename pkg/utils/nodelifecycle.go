@@ -20,7 +20,7 @@ import (
 	"context"
 	"fmt"
 
-	"sigs.k8s.io/e2e-framework/pkg/types"
+	"github.com/praxis-proxy/e2e-framework/pkg/types"
 )
 
 // PerformNodeLifecycleOperation performs a node operation on a cluster. These operations can range from Add/Remove/Start/Stop.

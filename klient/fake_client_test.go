@@ -27,8 +27,8 @@ import (
 	cr "sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	"sigs.k8s.io/e2e-framework/klient"
-	"sigs.k8s.io/e2e-framework/klient/k8s/resources"
+	"github.com/praxis-proxy/e2e-framework/klient"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s/resources"
 )
 
 func TestNewFromCRClient_WithFakeClient(t *testing.T) {

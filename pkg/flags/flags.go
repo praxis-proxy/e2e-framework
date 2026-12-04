@@ -23,7 +23,7 @@ import (
 	"strings"
 
 	klog "k8s.io/klog/v2"
-	"sigs.k8s.io/e2e-framework/pkg/featuregate"
+	"github.com/praxis-proxy/e2e-framework/pkg/featuregate"
 )
 
 const (

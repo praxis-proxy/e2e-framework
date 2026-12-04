@@ -32,7 +32,7 @@ With the output generated as following.
     --- PASS: TestDryRunTwo/F1 (0.00s)
         --- PASS: TestDryRunTwo/F1/Assessment_One (0.00s)
 PASS
-ok  	sigs.k8s.io/e2e-framework/examples/dry_run	0.618s
+ok  	github.com/praxis-proxy/e2e-framework/examples/dry_run	0.618s
 ```
 
 Without the `--dry-run` mode you will see the additional log `Do not run this when in dry-run mode` getting printed onto your terminal.
@@ -48,7 +48,7 @@ Which generates the output as following
 ```bash
 TestDryRunOne
 TestDryRunTwo
-ok  	sigs.k8s.io/e2e-framework/examples/dry_run	0.375s
+ok  	github.com/praxis-proxy/e2e-framework/examples/dry_run	0.375s
 ```
 
 To understand the difference in Output, please refer to the [Design Document](../../docs/design/dry-run-mode.md)

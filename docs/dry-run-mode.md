@@ -47,7 +47,7 @@ When tests are invoked with `-test.list` argument, the `--dry-run` mode is autom
         --- PASS: TestPodBringUp/Feature_Two/Create_Nginx_Deployment_2 (0.00s)
         --- PASS: TestPodBringUp/Feature_Two/Wait_for_Nginx_Deployment_2_to_be_scaled_up (0.00s)
 PASS
-ok  	sigs.k8s.io/e2e-framework/examples/parallel_features	0.353s
+ok  	github.com/praxis-proxy/e2e-framework/examples/parallel_features	0.353s
 ```
 
 ```bash
@@ -69,14 +69,14 @@ ok  	sigs.k8s.io/e2e-framework/examples/parallel_features	0.353s
         --- SKIP: TestPodBringUp/Feature_Two/Create_Nginx_Deployment_2 (0.00s)
         --- SKIP: TestPodBringUp/Feature_Two/Wait_for_Nginx_Deployment_2_to_be_scaled_up (0.00s)
 PASS
-ok  	sigs.k8s.io/e2e-framework/examples/parallel_features	0.945s
+ok  	github.com/praxis-proxy/e2e-framework/examples/parallel_features	0.945s
 ```
 
 ## Example with `-test.list`
 ```bash
 ❯ go test . -test.v -test.list ".*" -args
 TestPodBringUp
-ok  	sigs.k8s.io/e2e-framework/examples/parallel_features	0.645s
+ok  	github.com/praxis-proxy/e2e-framework/examples/parallel_features	0.645s
 ```
 
 As you can see from the above two examples, the output of the two commands are not really the same. Using `--dry-run` gives you a more framework specific behavior of how the tests are going to be processed in comparison to `-test.list`

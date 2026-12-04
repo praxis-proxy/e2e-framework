@@ -17,7 +17,7 @@ limitations under the License.
 package kwok
 
 import (
-	tptkwok "sigs.k8s.io/e2e-framework/third_party/kwok"
+	tptkwok "github.com/praxis-proxy/e2e-framework/third_party/kwok"
 )
 
 type Cluster = tptkwok.Cluster

@@ -19,7 +19,7 @@ package features
 import (
 	"regexp"
 
-	"sigs.k8s.io/e2e-framework/pkg/types"
+	"github.com/praxis-proxy/e2e-framework/pkg/types"
 )
 
 type (

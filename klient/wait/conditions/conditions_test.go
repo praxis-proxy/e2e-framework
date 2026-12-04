@@ -30,8 +30,8 @@ import (
 	apimachinerywait "k8s.io/apimachinery/pkg/util/wait"
 	"k8s.io/client-go/rest"
 
-	"sigs.k8s.io/e2e-framework/klient/k8s/resources"
-	"sigs.k8s.io/e2e-framework/klient/wait/conditions"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s/resources"
+	"github.com/praxis-proxy/e2e-framework/klient/wait/conditions"
 )
 
 func TestPodConditionsRespectContext(t *testing.T) {

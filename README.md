@@ -1,6 +1,11 @@
 # E2E Framework
 
-[![godoc](https://pkg.go.dev/badge/github.com/sigs.k8s.io/e2e-framework)](https://pkg.go.dev/sigs.k8s.io/e2e-framework)
+Praxis-maintained fork of [kubernetes-sigs/e2e-framework](https://github.com/kubernetes-sigs/e2e-framework).
+Use the `github.com/praxis-proxy/e2e-framework` module and imports directly.
+See [Praxis packages and migration](praxis/README.md) for Helm SDK support,
+helpers, gateway clients, and test fixtures.
+
+[![godoc](https://pkg.go.dev/badge/github.com/praxis-proxy/e2e-framework)](https://pkg.go.dev/github.com/praxis-proxy/e2e-framework)
 
 A Go framework for end-to-end testing of components running in Kubernetes clusters.
 
@@ -23,8 +28,8 @@ For more detail, see the [design document](./docs/design/README.md).
 The Go package is designed to be integrated directly in your test. Simply update your project to pull the desired Go modules:
 
 ```
-go get sigs.k8s.io/e2e-framework/pkg/env
-go get sigs.k8s.io/e2e-framework/klient
+go get github.com/praxis-proxy/e2e-framework/pkg/env
+go get github.com/praxis-proxy/e2e-framework/klient
 ```
 
 ### Using the framework

@@ -25,14 +25,14 @@ import (
 
 	appsv1 "k8s.io/api/apps/v1"
 	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"sigs.k8s.io/e2e-framework/klient"
-	"sigs.k8s.io/e2e-framework/klient/k8s"
-	"sigs.k8s.io/e2e-framework/klient/wait"
-	"sigs.k8s.io/e2e-framework/klient/wait/conditions"
-	"sigs.k8s.io/e2e-framework/pkg/envconf"
-	"sigs.k8s.io/e2e-framework/pkg/envfuncs"
-	"sigs.k8s.io/e2e-framework/pkg/features"
-	"sigs.k8s.io/e2e-framework/third_party/helm"
+	"github.com/praxis-proxy/e2e-framework/klient"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s"
+	"github.com/praxis-proxy/e2e-framework/klient/wait"
+	"github.com/praxis-proxy/e2e-framework/klient/wait/conditions"
+	"github.com/praxis-proxy/e2e-framework/pkg/envconf"
+	"github.com/praxis-proxy/e2e-framework/pkg/envfuncs"
+	"github.com/praxis-proxy/e2e-framework/pkg/features"
+	"github.com/praxis-proxy/e2e-framework/third_party/helm"
 )
 
 var curDir, _ = os.Getwd()

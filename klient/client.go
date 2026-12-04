@@ -22,8 +22,8 @@ import (
 	klog "k8s.io/klog/v2"
 	cr "sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/log"
-	"sigs.k8s.io/e2e-framework/klient/conf"
-	"sigs.k8s.io/e2e-framework/klient/k8s/resources"
+	"github.com/praxis-proxy/e2e-framework/klient/conf"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s/resources"
 )
 
 // Client stores values to interact with the

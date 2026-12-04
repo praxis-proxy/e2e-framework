@@ -20,11 +20,11 @@ import (
 	"context"
 	"fmt"
 
-	"sigs.k8s.io/e2e-framework/pkg/utils"
+	"github.com/praxis-proxy/e2e-framework/pkg/utils"
 
-	"sigs.k8s.io/e2e-framework/pkg/env"
-	"sigs.k8s.io/e2e-framework/pkg/envconf"
-	"sigs.k8s.io/e2e-framework/support"
+	"github.com/praxis-proxy/e2e-framework/pkg/env"
+	"github.com/praxis-proxy/e2e-framework/pkg/envconf"
+	"github.com/praxis-proxy/e2e-framework/support"
 )
 
 var LoadDockerImageToCluster = LoadImageToCluster

@@ -19,7 +19,7 @@ limitations under the License.
 package main
 
 import (
-	"sigs.k8s.io/e2e-framework/third_party/kubetest2/pkg/tester"
+	"github.com/praxis-proxy/e2e-framework/third_party/kubetest2/pkg/tester"
 )
 
 func main() {

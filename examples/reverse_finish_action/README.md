@@ -19,7 +19,7 @@ go test -v . -args -feature-gates ReverseTestFinishExecutionOrder=true
 --- PASS: TestReverseFinishAction (0.00s)
 PASS
 I0305 12:26:33.313466   66406 reverse_finish_action_test.go:63] "Action Trigger Ordering" setupAction=[1,2] finishAction=[2,1]
-ok  	sigs.k8s.io/e2e-framework/examples/reverse_finish_action	0.416s
+ok  	github.com/praxis-proxy/e2e-framework/examples/reverse_finish_action	0.416s
 ```
 
 ```bash
@@ -29,5 +29,5 @@ ok  	sigs.k8s.io/e2e-framework/examples/reverse_finish_action	0.416s
 --- PASS: TestReverseFinishAction (0.00s)
 PASS
 I0305 12:26:46.470189   66475 reverse_finish_action_test.go:63] "Action Trigger Ordering" setupAction=[1,2] finishAction=[1,2]
-ok  	sigs.k8s.io/e2e-framework/examples/reverse_finish_action	0.426s
+ok  	github.com/praxis-proxy/e2e-framework/examples/reverse_finish_action	0.426s
 ```

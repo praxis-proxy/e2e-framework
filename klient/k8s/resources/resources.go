@@ -37,8 +37,8 @@ import (
 	cr "sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/log"
 
-	"sigs.k8s.io/e2e-framework/klient/k8s"
-	"sigs.k8s.io/e2e-framework/klient/k8s/watcher"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s/watcher"
 )
 
 type Resources struct {

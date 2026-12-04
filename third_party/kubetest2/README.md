@@ -17,7 +17,7 @@ go install sigs.k8s.io/kubetest2/...@latest
 To build the e2e-framework tester, you can use the following `go install` command:
 
 ```
-go install sigs.k8s.io/e2e-framework/third_party/kubetest2/...@latest
+go install github.com/praxis-proxy/e2e-framework/third_party/kubetest2/...@latest
 ```
 
 Or, you can build from source:
@@ -84,7 +84,7 @@ I1211 08:56:43.837144   14380 app.go:62] pass rundir-in-artifacts flag True for 
 I1211 08:56:43.837188   14380 app.go:64] RunDir for this run: "/home/ubuntu/go/e2e-framework/examples/_rundir/cf42e94d-1c2e-4c6f-9912-2ff948608008"
 I1211 08:56:43.860870   14380 app.go:128] ID for this run: "cf42e94d-1c2e-4c6f-9912-2ff948608008"
 Running:  go test  ./simple -args
-ok  	sigs.k8s.io/e2e-framework/examples/simple	0.363s
+ok  	github.com/praxis-proxy/e2e-framework/examples/simple	0.363s
 ```
 
 You can easily change this command to stand up and teardown a Kubernetes cluster using KinD for instance (`kubetest2` also supports other deployers):
@@ -99,7 +99,7 @@ Creating cluster "kind" ...
 ...
 Running:  go test   -args
 PASS
-ok  	sigs.k8s.io/e2e-framework/kubetest2test	0.307s
+ok  	github.com/praxis-proxy/e2e-framework/kubetest2test	0.307s
 I1211 09:23:14.406049   19579 down.go:32] Down(): deleting kind cluster...
 Deleting cluster "" ...
 ```
@@ -204,5 +204,5 @@ $> go test -v ./cluster -args --kubeconfig=/Users/vivienv/.kube/config --skip-as
         --- SKIP: TestClusterObjects/cluster-test/pod-count (0.00s)
         --- PASS: TestClusterObjects/cluster-test/dep-count (0.02s)
 PASS
-ok  	sigs.k8s.io/e2e-framework/kubetest2test/cluster	0.374s
+ok  	github.com/praxis-proxy/e2e-framework/kubetest2test/cluster	0.374s
 ```

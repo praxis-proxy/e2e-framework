@@ -23,8 +23,8 @@ import (
 	"testing"
 
 	"k8s.io/klog/v2"
-	"sigs.k8s.io/e2e-framework/pkg/env"
-	"sigs.k8s.io/e2e-framework/pkg/envconf"
+	"github.com/praxis-proxy/e2e-framework/pkg/env"
+	"github.com/praxis-proxy/e2e-framework/pkg/envconf"
 )
 
 func TestMain(m *testing.M) {

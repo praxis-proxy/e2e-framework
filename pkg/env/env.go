@@ -29,11 +29,11 @@ import (
 
 	klog "k8s.io/klog/v2"
 
-	"sigs.k8s.io/e2e-framework/klient"
-	"sigs.k8s.io/e2e-framework/pkg/envconf"
-	"sigs.k8s.io/e2e-framework/pkg/featuregate"
-	"sigs.k8s.io/e2e-framework/pkg/features"
-	"sigs.k8s.io/e2e-framework/pkg/types"
+	"github.com/praxis-proxy/e2e-framework/klient"
+	"github.com/praxis-proxy/e2e-framework/pkg/envconf"
+	"github.com/praxis-proxy/e2e-framework/pkg/featuregate"
+	"github.com/praxis-proxy/e2e-framework/pkg/features"
+	"github.com/praxis-proxy/e2e-framework/pkg/types"
 )
 
 type (

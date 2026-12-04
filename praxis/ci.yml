@@ -1,0 +1,60 @@
+name: Praxis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: praxis-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Check formatting
+        run: test -z "$(gofmt -l praxis)"
+      - run: go build ./...
+      - run: go vet ./...
+      - name: Compile all root-module tests without running cluster setup
+        run: go test -exec /bin/true ./...
+      - name: Run Praxis and upstream unit tests
+        run: go test -race -count=1 -timeout=5m ./praxis/... ./pkg/env ./pkg/envconf ./pkg/features ./pkg/flags ./pkg/types ./pkg/utils ./klient ./klient/wait/conditions
+      - name: Compile upstream examples
+        working-directory: examples
+        run: go test -exec /bin/true ./...
+      - name: Compile testcontainers example
+        working-directory: examples/testcontainers
+        run: go test -exec /bin/true ./...
+      - name: Verify recorder
+        working-directory: praxis/sim/recorder
+        run: |
+          go build ./...
+          go vet ./...
+          go test -race ./...
+
+  kind-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Install Kind
+        run: go install sigs.k8s.io/kind@v0.33.0
+      - name: Verify fresh and reused cluster
+        run: |
+          trap 'kind delete cluster --name praxis-smoke' EXIT
+          go test -tags=e2e ./praxis/examples/basic -count=1 -timeout=10m -v -cluster-name=praxis-smoke -destroy-cluster=false
+          kind export kubeconfig --name praxis-smoke --kubeconfig="$RUNNER_TEMP/praxis-smoke.yaml"
+          go test -tags=e2e ./praxis/examples/basic -count=1 -timeout=10m -v -create-cluster=false -cluster-name=praxis-smoke -kubeconfig="$RUNNER_TEMP/praxis-smoke.yaml"

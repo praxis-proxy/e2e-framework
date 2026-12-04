@@ -223,8 +223,8 @@ The starting point for an E2E test is a Go TestMain function which can launch al
 
 ```go
 import (
-    "sigs.k8s.io/e2e-framework/pkg/env"
-    conf "sigs.k8s.io/e2e-framework/klient/conf"
+    "github.com/praxis-proxy/e2e-framework/pkg/env"
+    conf "github.com/praxis-proxy/e2e-framework/klient/conf"
 )
 
 var (
@@ -246,8 +246,8 @@ Using an `environment` instance, a test author shall be able to register operati
 
 ```go
 import (
-    "sigs.k8s.io/e2e-framework/pkg/env"
-    "sigs.k8s.io/e2e-framework/pkg/envconf"
+    "github.com/praxis-proxy/e2e-framework/pkg/env"
+    "github.com/praxis-proxy/e2e-framework/pkg/envconf"
 )
 
 var (
@@ -269,8 +269,8 @@ After the test environment is configured, it is ready to be launched using the `
 
 ```go
 import (
-    "sigs.k8s.io/e2e-framework/pkg/env"
-    "sigs.k8s.io/e2e-framework/pkg/envconf"
+    "github.com/praxis-proxy/e2e-framework/pkg/env"
+    "github.com/praxis-proxy/e2e-framework/pkg/envconf"
 )
 
 var (

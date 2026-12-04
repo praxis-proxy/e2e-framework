@@ -32,11 +32,11 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	log "k8s.io/klog/v2"
 
-	"sigs.k8s.io/e2e-framework/klient/k8s"
-	"sigs.k8s.io/e2e-framework/klient/k8s/resources"
-	"sigs.k8s.io/e2e-framework/klient/k8s/resources/testdata/projectExample"
-	"sigs.k8s.io/e2e-framework/klient/wait"
-	"sigs.k8s.io/e2e-framework/klient/wait/conditions"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s/resources"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s/resources/testdata/projectExample"
+	"github.com/praxis-proxy/e2e-framework/klient/wait"
+	"github.com/praxis-proxy/e2e-framework/klient/wait/conditions"
 )
 
 func TestCreate(t *testing.T) {

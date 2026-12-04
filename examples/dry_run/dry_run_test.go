@@ -21,8 +21,8 @@ import (
 	"testing"
 
 	klog "k8s.io/klog/v2"
-	"sigs.k8s.io/e2e-framework/pkg/envconf"
-	"sigs.k8s.io/e2e-framework/pkg/features"
+	"github.com/praxis-proxy/e2e-framework/pkg/envconf"
+	"github.com/praxis-proxy/e2e-framework/pkg/features"
 )
 
 func TestDryRunOne(t *testing.T) {

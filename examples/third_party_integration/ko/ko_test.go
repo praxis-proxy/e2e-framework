@@ -28,11 +28,11 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	"sigs.k8s.io/e2e-framework/klient/wait"
-	"sigs.k8s.io/e2e-framework/klient/wait/conditions"
-	"sigs.k8s.io/e2e-framework/pkg/envconf"
-	"sigs.k8s.io/e2e-framework/pkg/features"
-	"sigs.k8s.io/e2e-framework/third_party/ko"
+	"github.com/praxis-proxy/e2e-framework/klient/wait"
+	"github.com/praxis-proxy/e2e-framework/klient/wait/conditions"
+	"github.com/praxis-proxy/e2e-framework/pkg/envconf"
+	"github.com/praxis-proxy/e2e-framework/pkg/features"
+	"github.com/praxis-proxy/e2e-framework/third_party/ko"
 )
 
 var packagePath = "./" + filepath.Join(curDir, "testdata", "example_goapp")

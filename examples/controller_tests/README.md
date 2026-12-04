@@ -333,7 +333,7 @@ Next, use the `go test` command to run the test. Go will automatically pull down
 $> cd ./testdata
 $> go test -v ./e2e-test
 
-go: downloading sigs.k8s.io/e2e-framework v0.5.0
+go: downloading github.com/praxis-proxy/e2e-framework v0.5.0
 go: downloading k8s.io/api v0.31.1
 go: downloading k8s.io/apimachinery v0.31.1
 ...

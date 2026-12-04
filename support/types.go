@@ -17,7 +17,7 @@ limitations under the License.
 package support
 
 import (
-	"sigs.k8s.io/e2e-framework/pkg/types"
+	"github.com/praxis-proxy/e2e-framework/pkg/types"
 )
 
 type (

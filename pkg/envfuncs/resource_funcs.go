@@ -19,10 +19,10 @@ package envfuncs
 import (
 	"context"
 
-	"sigs.k8s.io/e2e-framework/klient/decoder"
-	"sigs.k8s.io/e2e-framework/klient/k8s/resources"
-	"sigs.k8s.io/e2e-framework/pkg/env"
-	"sigs.k8s.io/e2e-framework/pkg/envconf"
+	"github.com/praxis-proxy/e2e-framework/klient/decoder"
+	"github.com/praxis-proxy/e2e-framework/klient/k8s/resources"
+	"github.com/praxis-proxy/e2e-framework/pkg/env"
+	"github.com/praxis-proxy/e2e-framework/pkg/envconf"
 )
 
 // SetupCRDs is provided as a helper env.Func handler that can be used to setup the CRDs that are required

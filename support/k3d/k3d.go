@@ -17,7 +17,7 @@ limitations under the License.
 package k3d
 
 import (
-	tptk3d "sigs.k8s.io/e2e-framework/third_party/k3d"
+	tptk3d "github.com/praxis-proxy/e2e-framework/third_party/k3d"
 )
 
 type Cluster = tptk3d.Cluster
