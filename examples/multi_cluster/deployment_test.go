@@ -22,9 +22,8 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 
-	appsv1 "k8s.io/api/apps/v1"
-	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"github.com/praxis-proxy/e2e-framework/klient"
 	"github.com/praxis-proxy/e2e-framework/klient/k8s"
 	"github.com/praxis-proxy/e2e-framework/klient/wait"
@@ -33,6 +32,8 @@ import (
 	"github.com/praxis-proxy/e2e-framework/pkg/envfuncs"
 	"github.com/praxis-proxy/e2e-framework/pkg/features"
 	"github.com/praxis-proxy/e2e-framework/third_party/helm"
+	appsv1 "k8s.io/api/apps/v1"
+	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 var curDir, _ = os.Getwd()
@@ -67,7 +68,7 @@ func TestScenarioOne(t *testing.T) {
 					t.Fatalf("Failed to extract kind cluster %s from context", clusterName)
 				}
 				manager := helm.New(cluster.GetKubeconfig())
-				err := manager.RunInstall(helm.WithName(clusterName), helm.WithNamespace("default"), helm.WithChart(filepath.Join(curDir, "testdata", "example_chart")), helm.WithWait(), helm.WithTimeout("10m"))
+				err := manager.Install(ctx, helm.Chart{Release: clusterName, Namespace: "default", Chart: filepath.Join(curDir, "testdata", "example_chart"), Wait: true, Timeout: 10 * time.Minute})
 				if err != nil {
 					t.Fatal("failed to invoke helm install operation due to an error", err)
 				}

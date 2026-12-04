@@ -56,15 +56,12 @@ update-deps-go: ## Update all golang dependencies for this repo
 
 ##@ Tests
 
-.PHONY: install-helm test
-
-install-helm:  ## Install Helm toolchain for 3rd party integration
-	./hack/install-helm.sh
+.PHONY: install-flux test
 
 install-flux:
 	./hack/install-flux.sh
 
-test: install-helm install-flux ## Runs golang unit tests
+test: install-flux ## Runs golang unit tests
 	./hack/test-go.sh
 
 ##@ Helpers

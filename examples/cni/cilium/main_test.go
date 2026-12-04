@@ -55,16 +55,14 @@ func TestMain(m *testing.M) {
 		// Install Cilium via Helm
 		func(ctx context.Context, cfg *envconf.Config) (context.Context, error) {
 			manager := helm.New(cfg.KubeconfigFile())
-			err := manager.RunRepo(helm.WithArgs("add", "cilium", "https://helm.cilium.io/"))
-			if err != nil {
-				return nil, err
-			}
-
-			err = manager.RunInstall(
-				helm.WithChart("cilium/cilium"),
-				helm.WithNamespace("kube-system"),
-				helm.WithVersion("1.17.1"),
-				helm.WithArgs("--generate-name", "--set", "image.pullPolicy=IfNotPresent", "--set", "ipam.mode=kubernetes", "--set", "ipam.multiPoolPreAllocation=null", "--wait"))
+			err := manager.Install(ctx, helm.Chart{
+				Release: "cilium", Chart: "cilium", RepoURL: "https://helm.cilium.io/",
+				Namespace: "kube-system", Version: "1.17.1", Wait: true,
+				Values: map[string]any{
+					"image": map[string]any{"pullPolicy": "IfNotPresent"},
+					"ipam":  map[string]any{"mode": "kubernetes", "multiPoolPreAllocation": nil},
+				},
+			})
 			if err != nil {
 				return nil, err
 			}
@@ -96,7 +94,7 @@ func TestMain(m *testing.M) {
 		// Uninstall Cilium
 		func(ctx context.Context, cfg *envconf.Config) (context.Context, error) {
 			manager := helm.New(cfg.KubeconfigFile())
-			err := manager.RunRepo(helm.WithArgs("remove", "cilium"))
+			err := manager.Uninstall("cilium", "kube-system", 5*time.Minute)
 			if err != nil {
 				return nil, err
 			}

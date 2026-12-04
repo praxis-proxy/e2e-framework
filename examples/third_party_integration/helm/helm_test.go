@@ -20,6 +20,7 @@ import (
 	"context"
 	"path/filepath"
 	"testing"
+	"time"
 
 	appsv1 "k8s.io/api/apps/v1"
 	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -36,19 +37,10 @@ func TestHelmChartRepoWorkflow(t *testing.T) {
 	feature := features.New("Repo based helm chart workflow").
 		Setup(func(ctx context.Context, t *testing.T, config *envconf.Config) context.Context {
 			manager := helm.New(config.KubeconfigFile())
-			err := manager.RunRepo(helm.WithArgs("add", "nginx-stable", "https://helm.nginx.com/stable"))
-			if err != nil {
-				t.Fatal("failed to add nginx helm chart repo")
-			}
-			err = manager.RunRepo(helm.WithArgs("update"))
-			if err != nil {
-				t.Fatal("failed to upgrade helm repo")
-			}
-			err = manager.RunInstall(helm.WithName("nginx"), helm.WithNamespace(namespace),
-				helm.WithReleaseName("nginx-stable/nginx-ingress"),
-				// pinning to a specific verision to make sure we will have reproducible executions
-				helm.WithVersion("0.17.0"),
-			)
+			err := manager.Install(ctx, helm.Chart{
+				Release: "nginx", Chart: "nginx-ingress", RepoURL: "https://helm.nginx.com/stable",
+				Namespace: namespace, Version: "0.17.0",
+			})
 			if err != nil {
 				t.Fatal("failed to install nginx Helm chart")
 			}
@@ -72,7 +64,7 @@ func TestHelmChartRepoWorkflow(t *testing.T) {
 		}).
 		Assess("run Chart Tests", func(ctx context.Context, t *testing.T, config *envconf.Config) context.Context {
 			manager := helm.New(config.KubeconfigFile())
-			err := manager.RunTest(helm.WithArgs("nginx"), helm.WithNamespace(namespace))
+			err := manager.Test("nginx", namespace, 5*time.Minute)
 			if err != nil {
 				t.Fatal("failed waiting for the Deployment to reach a ready state")
 			}
@@ -80,9 +72,9 @@ func TestHelmChartRepoWorkflow(t *testing.T) {
 		}).
 		Teardown(func(ctx context.Context, t *testing.T, config *envconf.Config) context.Context {
 			manager := helm.New(config.KubeconfigFile())
-			err := manager.RunRepo(helm.WithArgs("remove", "nginx-stable"))
+			err := manager.Uninstall("nginx", namespace, 5*time.Minute)
 			if err != nil {
-				t.Fatal("cleanup of the helm repo failed")
+				t.Fatal("uninstall of the helm release failed")
 			}
 			return ctx
 		}).Feature()
@@ -94,7 +86,7 @@ func TestLocalHelmChartWorkflow(t *testing.T) {
 	feature := features.New("Local Helm chart workflow").
 		Setup(func(ctx context.Context, t *testing.T, config *envconf.Config) context.Context {
 			manager := helm.New(config.KubeconfigFile())
-			err := manager.RunInstall(helm.WithName("example"), helm.WithNamespace(namespace), helm.WithChart(filepath.Join(curDir, "testdata", "example_chart")), helm.WithWait(), helm.WithTimeout("10m"))
+			err := manager.Install(ctx, helm.Chart{Release: "example", Namespace: namespace, Chart: filepath.Join(curDir, "testdata", "example_chart"), Wait: true, Timeout: 10 * time.Minute})
 			if err != nil {
 				t.Fatal("failed to invoke helm install operation due to an error", err)
 			}
@@ -118,7 +110,7 @@ func TestLocalHelmChartWorkflow(t *testing.T) {
 		}).
 		Assess("run Helm Test Workflow", func(ctx context.Context, t *testing.T, config *envconf.Config) context.Context {
 			manager := helm.New(config.KubeconfigFile())
-			err := manager.RunTest(helm.WithName("example"), helm.WithNamespace(namespace))
+			err := manager.Test("example", namespace, 5*time.Minute)
 			if err != nil {
 				t.Fatal("failed to perform helm test operation to check if the chart deployment is good")
 			}

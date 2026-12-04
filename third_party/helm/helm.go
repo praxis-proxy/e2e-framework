@@ -14,273 +14,254 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+// Package helm manages chart releases through the Helm v3 Go SDK.
+// It does not require the helm executable or persistent repository aliases.
 package helm
 
 import (
-	"bytes"
 	"context"
 	"errors"
 	"fmt"
-	"strings"
+	"time"
 
-	"github.com/vladimirvivien/gexe"
-	log "k8s.io/klog/v2"
+	"helm.sh/helm/v3/pkg/action"
+	helmchart "helm.sh/helm/v3/pkg/chart"
+	"helm.sh/helm/v3/pkg/chart/loader"
+	"helm.sh/helm/v3/pkg/chartutil"
+	"helm.sh/helm/v3/pkg/cli"
+	"helm.sh/helm/v3/pkg/registry"
+	"helm.sh/helm/v3/pkg/storage/driver"
+	"k8s.io/cli-runtime/pkg/genericclioptions"
+	"k8s.io/klog/v2"
 )
 
-type Opts struct {
-	// Name is used to indicate the name of the helm chart being processed
-	Name string
-	// Namespace is used to indicate the namespace in which the helm chart
-	// identified by Name will be processed
-	Namespace string
-	// ReleaseName is used to indicate the name of the release to be used
-	// while installing or upgrading the chart identified by Name into the
-	// Namespace
-	ReleaseName string
-	// Version is the helm chart version that should be deployed to the test
-	// infrastructure
-	Version string
-	// Chart is used to indicate the full path of the .tgz artifact of the Helm
-	// chart in case if your tests require you to be able to deploy a packaged
-	// helm chart that is available locally as the tarball
+const defaultTimeout = 5 * time.Minute
+
+// Chart describes a release and the chart to install, upgrade, or render.
+type Chart struct {
+	Release string
+	// Chart is a local directory, chart archive, chart name within RepoURL, or OCI reference.
 	Chart string
-	// mode is used to indicate the mode in which the helm operation is being
-	// performed. These are the first level commands that are processed by the
-	// helm Binary
-	mode string
-	// Args is used to pass any additional arguments that you might want to pass
-	// for running the helm command in question
-	Args []string
-	// Wait is used to indicate if the helm command should wait for the runtime
-	// to reach an acceptable state before returning the control back. The duration
-	// for which this call is blocked is defined by the value set to Timeout
-	Wait bool
-	// Timeout is used to indicate the time to wait for any individual Kubernetes ops
-	Timeout string
-	// Context is used to indicate the context to be used for running helm commands.
-	Context context.Context
+	// RepoURL resolves Chart directly, without registering a repository alias.
+	RepoURL string
+	// Version pins a remote chart version. Empty selects the latest matching version.
+	Version string
+	// Namespace defaults to "default".
+	Namespace string
+	// CreateNamespace creates the namespace during installation only.
+	CreateNamespace bool
+	Values          map[string]any
+	Wait            bool
+	// Timeout bounds readiness waits and hooks. Zero uses five minutes.
+	Timeout time.Duration
 }
 
-type Manager struct {
-	e          *gexe.Echo
-	kubeConfig string
-	path       string
-}
+// Manager operates on the cluster selected by a kubeconfig file.
+// Each operation initializes its own Helm actions and release storage.
+type Manager struct{ kubeconfig string }
 
-type Option func(*Opts)
+// New selects a kubeconfig file. Empty uses the normal Kubernetes configuration lookup.
+func New(kubeconfig string) *Manager { return &Manager{kubeconfig: kubeconfig} }
 
-const (
-	missingHelm = "'helm' command is missing. Please ensure the tool exists before using the helm manager"
-)
-
-// WithName is used to set the name of the helm chart being processed
-func WithName(name string) Option {
-	return func(opts *Opts) {
-		opts.Name = name
-	}
-}
-
-// WithNamespace is used to configure the namespace in which the helm chart
-// identified by WithName will be processed
-func WithNamespace(namespace string) Option {
-	return func(opts *Opts) {
-		opts.Namespace = namespace
-	}
-}
-
-// WithReleaseName is used to configure the name of the release to be used
-// while installing or upgrading the chart identified by WithName into the
-// WithNamespace configured namespace
-func WithReleaseName(releaseName string) Option {
-	return func(opts *Opts) {
-		opts.ReleaseName = releaseName
-	}
-}
-
-// WithVersion is used to configre helm chart version that should be deployed
-// to the test infrastructure
-func WithVersion(version string) Option {
-	return func(opts *Opts) {
-		opts.Version = version
-	}
-}
-
-// WithChart is used to configure the full path of the .tgz artifact of the Helm
-// chart in case if your tests require you to be able to deploy a packaged
-// helm chart that is available locally as the tarball
-func WithChart(chart string) Option {
-	return func(opts *Opts) {
-		opts.Chart = chart
-	}
-}
-
-// WithArgs is used to inject additional arguments into the Helm commands.
-// Please pay careful consideration while using this as the current one
-// does not have the ability to de-dup the arguments since options such as
-// -f or --set can be used multiple times with different values, and we wanted
-// the end user to make the decision of how the commands are invoked and not
-// restrict them to a specific way of invoking the commands.
-func WithArgs(args ...string) Option {
-	return func(opts *Opts) {
-		opts.Args = append(opts.Args, args...)
-	}
-}
-
-// WithWait is used to configure the argument used by the helm to indicate it
-// should wait for an acceptable state of the resource before yielding the
-// control back to the invocation point
-func WithWait() Option {
-	return func(opts *Opts) {
-		opts.Wait = true
-	}
-}
-
-// WithTimeout is used to configure the time for which the helm command should
-// be in blocked wait mode for the acceptable state of the resource to be reached
-func WithTimeout(timeout string) Option {
-	return func(opts *Opts) {
-		opts.Timeout = timeout
-	}
-}
-
-func WithContext(ctx context.Context) Option {
-	return func(opts *Opts) {
-		opts.Context = ctx
-	}
-}
-
-// processOpts is used to generate the Opts resource that will be used to generate
-// the actual helm command to be run using the getCommand helper
-func (m *Manager) processOpts(opts ...Option) *Opts {
-	option := &Opts{}
-	for _, op := range opts {
-		op(option)
-	}
-	return option
-}
-
-// getCommand is used to convert the Opts into a helm suitable command to be run
-func (m *Manager) getCommand(opt *Opts) (string, error) {
-	commandParts := []string{m.path, opt.mode}
-	if opt.mode == "" {
-		return "", fmt.Errorf("missing helm operation mode. Please use the WithMode option while invoking the run")
-	}
-	if opt.Name != "" {
-		commandParts = append(commandParts, opt.Name)
-	}
-	if opt.Chart != "" {
-		commandParts = append(commandParts, opt.Chart)
-	} else {
-		commandParts = append(commandParts, opt.ReleaseName)
-	}
-	if opt.Namespace != "" {
-		commandParts = append(commandParts, "--namespace", opt.Namespace)
-	}
-	if opt.Version != "" {
-		commandParts = append(commandParts, "--version", opt.Version)
-	}
-	commandParts = append(commandParts, opt.Args...)
-	if opt.Wait {
-		commandParts = append(commandParts, "--wait")
-	}
-	if opt.Timeout != "" {
-		commandParts = append(commandParts, "--timeout", opt.Timeout)
-	}
-	commandParts = append(commandParts, "--kubeconfig", m.kubeConfig)
-	return strings.Join(commandParts, " "), nil
-}
-
-// RunRepo provides a way to run `helm repo` sub command hierarchies using the right
-// combination of WithArgs to build the suitable repo management sub command structure.
-func (m *Manager) RunRepo(opts ...Option) error {
-	o := m.processOpts(opts...)
-	o.mode = "repo"
-	return m.run(o)
-}
-
-// RunInstall provides a way to install the helm chart either from the local path or
-// using the configured helm repository with a specific chart name.
-func (m *Manager) RunInstall(opts ...Option) error {
-	o := m.processOpts(opts...)
-	o.mode = "install"
-	return m.run(o)
-}
-
-// RunUninstall provides a way to uninstall the specified helm chart (useful in teardowns etc...)
-func (m *Manager) RunUninstall(opts ...Option) error {
-	o := m.processOpts(opts...)
-	o.mode = "uninstall"
-	return m.run(o)
-}
-
-// RunTemplate provides a way to invoke the `helm template` commands that can be used
-// to perform the basic sanity check on the charts to make sure if the charts can be
-// rendered successfully or not.
-func (m *Manager) RunTemplate(opts ...Option) error {
-	o := m.processOpts(opts...)
-	o.mode = "template"
-	return m.run(o)
-}
-
-// RunUpgrade provides a way to invoke the `helm upgrade` sub commands that can be
-// used to perform the chart upgrade operation tests. This can be combined with suitable
-// arguments to even install the charts if they are not already existing in the cluster.
-func (m *Manager) RunUpgrade(opts ...Option) error {
-	o := m.processOpts(opts...)
-	o.mode = "upgrade"
-	return m.run(o)
-}
-
-// RunTest provides a way to perform the `helm test` sub command that can be leveraged
-// to perform a test using the helm infra on the deployed charts.
-func (m *Manager) RunTest(opts ...Option) error {
-	o := m.processOpts(opts...)
-	o.mode = "test"
-	return m.run(o)
-}
-
-// run method is used to invoke a helm command to perform a suitable operation.
-// Please make sure to configure the right Opts using the Option helpers
-func (m *Manager) run(opts *Opts) (err error) {
-	ctx := opts.Context
-	// Fallback to background context in case if the context is not provided as part of the options
-	if ctx == nil {
-		ctx = context.Background()
-	}
-	if m.path == "" {
-		m.path = "helm"
-	}
-	log.V(4).InfoS("Determining if helm binary is available or not", "executable", m.path)
-	if m.e.Prog().Avail(m.path) == "" {
-		err = errors.New(missingHelm)
-		return
-	}
-	command, err := m.getCommand(opts)
+// Install creates a release. It fails if the release already exists.
+func (m *Manager) Install(ctx context.Context, c Chart) error {
+	c, err := prepare(ctx, c)
 	if err != nil {
-		return
+		return err
 	}
-	log.V(4).InfoS("Running Helm Operation", "command", command)
-	proc := m.e.NewProcWithContext(ctx, command)
+	cfg, settings, err := m.configuration(c.Namespace)
+	if err != nil {
+		return err
+	}
+	return install(ctx, cfg, settings, c)
+}
 
-	var stderr bytes.Buffer
-	proc.SetStderr(&stderr)
+// Upgrade updates an existing release. It fails if the release does not exist.
+func (m *Manager) Upgrade(ctx context.Context, c Chart) error {
+	c, err := prepare(ctx, c)
+	if err != nil {
+		return err
+	}
+	cfg, settings, err := m.configuration(c.Namespace)
+	if err != nil {
+		return err
+	}
+	return upgrade(ctx, cfg, settings, c)
+}
 
-	result := proc.Run().Result()
-	log.V(4).Info("Helm Command output \n", result)
-	if !proc.IsSuccess() {
-		return fmt.Errorf("%s: %w", strings.TrimSuffix(stderr.String(), "\n"), proc.Err())
+// UpgradeOrInstall upgrades an existing release, or installs a missing release.
+// Other history errors are returned rather than treated as a missing release.
+func (m *Manager) UpgradeOrInstall(ctx context.Context, c Chart) error {
+	c, err := prepare(ctx, c)
+	if err != nil {
+		return err
+	}
+	cfg, settings, err := m.configuration(c.Namespace)
+	if err != nil {
+		return err
+	}
+	history := action.NewHistory(cfg)
+	history.Max = 1
+	if _, err := history.Run(c.Release); errors.Is(err, driver.ErrReleaseNotFound) {
+		return install(ctx, cfg, settings, c)
+	} else if err != nil {
+		return fmt.Errorf("helm history %s: %w", c.Release, err)
+	}
+	return upgrade(ctx, cfg, settings, c)
+}
+
+// Template renders a chart locally without contacting the Kubernetes API server.
+// The result includes resource and hook manifests; no hooks are executed.
+func (m *Manager) Template(ctx context.Context, c Chart) (string, error) {
+	c, err := prepare(ctx, c)
+	if err != nil {
+		return "", err
+	}
+	cfg, settings, err := m.configuration(c.Namespace)
+	if err != nil {
+		return "", err
+	}
+	run := action.NewInstall(cfg)
+	run.ReleaseName, run.Namespace = c.Release, c.Namespace
+	run.ClientOnly, run.DryRun = true, true
+	run.Timeout = c.Timeout
+	ch, err := loadChart(&run.ChartPathOptions, settings, c)
+	if err != nil {
+		return "", err
+	}
+	rel, err := run.RunWithContext(ctx, ch, c.Values)
+	if err != nil {
+		return "", fmt.Errorf("helm template %s: %w", c.Release, err)
+	}
+	manifest := rel.Manifest
+	for _, hook := range rel.Hooks {
+		manifest += "\n---\n" + hook.Manifest
+	}
+	return manifest, nil
+}
+
+// Uninstall deletes a release and its history, waiting for resource deletion.
+// Zero timeout uses five minutes. Helm v3 does not expose a context-aware uninstall action.
+func (m *Manager) Uninstall(name, namespace string, timeout time.Duration) error {
+	namespace, timeout, err := releaseOptions(name, namespace, timeout)
+	if err != nil {
+		return err
+	}
+	cfg, _, err := m.configuration(namespace)
+	if err != nil {
+		return err
+	}
+	run := action.NewUninstall(cfg)
+	run.Wait, run.Timeout = true, timeout
+	if _, err := run.Run(name); err != nil {
+		return fmt.Errorf("helm uninstall %s: %w", name, err)
 	}
 	return nil
 }
 
-// WithPath is used to provide a custom path where the `helm` executable command
-// can be found. This is useful in case if your binary is in a non standard location
-// and you want to framework to use that instead of returning an error.
-func (m *Manager) WithPath(path string) *Manager {
-	m.path = path
-	return m
+// Test runs a release's test hooks. Zero timeout uses five minutes.
+// Helm v3 does not expose a context-aware test action.
+func (m *Manager) Test(name, namespace string, timeout time.Duration) error {
+	namespace, timeout, err := releaseOptions(name, namespace, timeout)
+	if err != nil {
+		return err
+	}
+	cfg, _, err := m.configuration(namespace)
+	if err != nil {
+		return err
+	}
+	run := action.NewReleaseTesting(cfg)
+	run.Timeout = timeout
+	if _, err := run.Run(name); err != nil {
+		return fmt.Errorf("helm test %s: %w", name, err)
+	}
+	return nil
 }
 
-func New(kubeConfig string) *Manager {
-	return &Manager{e: gexe.New(), kubeConfig: kubeConfig}
+func prepare(ctx context.Context, c Chart) (Chart, error) {
+	if err := ctx.Err(); err != nil {
+		return c, err
+	}
+	if c.Chart == "" {
+		return c, errors.New("helm: chart is required")
+	}
+	var err error
+	c.Namespace, c.Timeout, err = releaseOptions(c.Release, c.Namespace, c.Timeout)
+	return c, err
+}
+
+func releaseOptions(name, namespace string, timeout time.Duration) (string, time.Duration, error) {
+	if err := chartutil.ValidateReleaseName(name); err != nil {
+		return "", 0, fmt.Errorf("helm release: %w", err)
+	}
+	if timeout < 0 {
+		return "", 0, errors.New("helm: timeout must not be negative")
+	}
+	if namespace == "" {
+		namespace = "default"
+	}
+	if timeout == 0 {
+		timeout = defaultTimeout
+	}
+	return namespace, timeout, nil
+}
+
+func install(ctx context.Context, cfg *action.Configuration, settings *cli.EnvSettings, c Chart) error {
+	run := action.NewInstall(cfg)
+	run.ReleaseName, run.Namespace = c.Release, c.Namespace
+	run.CreateNamespace, run.Wait, run.Timeout = c.CreateNamespace, c.Wait, c.Timeout
+	ch, err := loadChart(&run.ChartPathOptions, settings, c)
+	if err != nil {
+		return err
+	}
+	if _, err := run.RunWithContext(ctx, ch, c.Values); err != nil {
+		return fmt.Errorf("helm install %s: %w", c.Release, err)
+	}
+	return nil
+}
+
+func upgrade(ctx context.Context, cfg *action.Configuration, settings *cli.EnvSettings, c Chart) error {
+	run := action.NewUpgrade(cfg)
+	run.Namespace, run.Wait, run.Timeout = c.Namespace, c.Wait, c.Timeout
+	ch, err := loadChart(&run.ChartPathOptions, settings, c)
+	if err != nil {
+		return err
+	}
+	if _, err := run.RunWithContext(ctx, c.Release, ch, c.Values); err != nil {
+		return fmt.Errorf("helm upgrade %s: %w", c.Release, err)
+	}
+	return nil
+}
+
+func loadChart(opts *action.ChartPathOptions, settings *cli.EnvSettings, c Chart) (*helmchart.Chart, error) {
+	opts.RepoURL, opts.Version = c.RepoURL, c.Version
+	path, err := opts.LocateChart(c.Chart, settings)
+	if err != nil {
+		return nil, fmt.Errorf("locate chart %q: %w", c.Chart, err)
+	}
+	ch, err := loader.Load(path)
+	if err != nil {
+		return nil, fmt.Errorf("load chart %q: %w", path, err)
+	}
+	return ch, nil
+}
+
+func (m *Manager) configuration(namespace string) (*action.Configuration, *cli.EnvSettings, error) {
+	settings := cli.New()
+	settings.KubeConfig = m.kubeconfig
+	settings.SetNamespace(namespace)
+	flags := genericclioptions.NewConfigFlags(false)
+	// Keep the getter independent of the manager so concurrent operations do not mutate it.
+	kubeconfig, ns := m.kubeconfig, namespace
+	flags.KubeConfig, flags.Namespace = &kubeconfig, &ns
+	cfg := new(action.Configuration)
+	if err := cfg.Init(flags, namespace, "secret", klog.V(4).Infof); err != nil {
+		return nil, nil, fmt.Errorf("init helm configuration: %w", err)
+	}
+	registryClient, err := registry.NewClient(registry.ClientOptCredentialsFile(settings.RegistryConfig))
+	if err != nil {
+		return nil, nil, fmt.Errorf("init helm registry client: %w", err)
+	}
+	cfg.RegistryClient = registryClient
+	return cfg, settings, nil
 }

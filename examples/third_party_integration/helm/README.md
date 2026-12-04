@@ -1,33 +1,20 @@
-# Helm Integration
+# Helm integration
 
-This section of the document gives you an example of how to integrate the helm chart related workflow
-into the `e2e-framework` while writing your tests.
+These examples use the Helm v3 Go SDK through `third_party/helm`. They require
+Docker and Kind, and do not require the Helm executable.
 
-## Pre-Requisites
+`TestLocalHelmChartWorkflow` installs [a local chart](testdata/example_chart), waits
+for its Deployment, and runs its Helm test hooks.
 
-1. `Helm3` Installed on your system where the tests are being run
+`TestHelmChartRepoWorkflow` resolves a pinned nginx chart directly from its
+repository URL, installs it, verifies its Deployment, runs its test hooks, and
+uninstalls the release. It does not create or modify repository aliases.
 
-## How does `TestLocalHelmChartWorkflow` test work ?
+From this directory:
 
-1. It creates a Kind Cluster with `third-party` prefix
-2. Creates a new namespace with `third-party` prefix
-3. Deploys the local helm chart under [example_chart](testdata/example_chart) with a name `example` to namespace created in Step #2
-5. Run `helm test example` command to run a test on the Helm chart deployed in step #3
-
-## How does `TestHelmChartRepoWorkflow` test work?
-
-1. It creates a Kind Cluster with `third-party` prefix
-2. Creates a new namespace with `third-party` prefix
-3. Adds the `nginx-stable` helm repo and triggers a repo update workflow
-4. Installs the helm chart using `nginx-stable/nginx-ingress` (without Wait mode) with name `nginx`
-6. Waits for the Deployment to be up and running
-7. Runs the `helm test nginx` command to run a basic helm test
-
-
-## How to Run the Tests
-
-```bash
-go test -c -o helm.test .
-
-./helm.test --v 4
+```sh
+go test -count=1 -timeout=15m -v
 ```
+
+See the [Helm package documentation](../../../third_party/helm/README.md) for the
+structured chart API and migration from the old CLI manager.
