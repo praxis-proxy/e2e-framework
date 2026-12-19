@@ -1,69 +1,28 @@
-<!--  Thanks for sending a pull request!  Here are some tips for you:
+## What?
 
-1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide
-2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:
-https://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label
-3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md
-4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews
-5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests
--->
+<!-- Summarize what changes and what stays out of scope. -->
 
-#### What type of PR is this?
+## Why?
 
-<!--
-Add one of the following kinds:
-/kind bug
-/kind cleanup
-/kind documentation
-/kind feature
+<!-- What problem are we solving, and who does it affect? -->
 
-Optionally add one or more of the following kinds if applicable:
-/kind api-change
-/kind deprecation
-/kind failing-test
-/kind flake
-/kind regression
--->
+## How?
 
-#### What this PR does / why we need it:
+<!-- Explain the approach and any trade-offs reviewers should know about. -->
 
-#### Which issue(s) this PR fixes:
-<!--
-*Automatically closes linked issue when PR is merged.
-Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.
-_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*
--->
-Fixes #
+## Related issue
 
-#### Special notes for your reviewer:
+<!-- Add the issue number. Change "Closes" to "Refs" if the issue should
+     stay open. For a CI fix, you can instead link the failing GitHub Actions
+     job in Markdown. -->
 
-#### Does this PR introduce a user-facing change?
-<!--
-If no, just write "NONE" in the release-note block below.
-If yes, please enter the details of what changes are being introduced:
-Enter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string "action required".
+Closes #
 
-For more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md
--->
-```release-note
-```
+## Validation
 
+<!-- List the commands or manual checks you ran and their results.
+     Mention any checks you skipped and why. -->
 
-#### Additional documentation e.g., Usage docs, etc.:
+## Breaking changes
 
-<!--
-When adding links which point to resources within git repositories, like
-KEPs or supporting documentation, please reference a specific commit and avoid
-linking directly to the master branch. This ensures that links reference a
-specific point in time, rather than a document that may change over time.
-
-See here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files
-
-Please use the following format for linking documentation:
-- [KEP]: <link>
-- [Usage]: <link>
-- [Other doc]: <link>
--->
-```docs
-
-```
+<!-- Write "None" or describe what breaks and how users can migrate. -->
